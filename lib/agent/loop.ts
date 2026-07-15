@@ -55,7 +55,7 @@ export async function* runAgentLoop(params: {
             ? { query: latest }
             : toolName === "url_reader"
               ? { url: latest.match(/https?:\/\/\S+/)?.[0] ?? "https://example.com" }
-              : { expression: latest.match(/[0-9+\-*/().\s%]+/)?.[0] ?? "0" };
+              : { expression: latest.match(/[0-9][0-9+\-*/().\s%]*/)?.[0] ?? "0" };
 
       const result = await tool.execute(tool.inputSchema.parse(input));
       toolOutputs.push(`[${tool.name}] ${result.output}`);

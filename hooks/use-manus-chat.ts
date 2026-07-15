@@ -50,12 +50,14 @@ export function useManusChat() {
   }, []);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void loadChats();
     void loadSettings();
   }, [loadChats, loadSettings]);
 
   useEffect(() => {
     if (activeChatId) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       void loadMessages(activeChatId);
     }
   }, [activeChatId, loadMessages]);

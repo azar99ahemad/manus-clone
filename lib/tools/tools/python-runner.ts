@@ -9,7 +9,7 @@ export class PythonRunnerTool implements Tool<z.infer<typeof schema>> {
   inputSchema = schema;
 
   async execute(input: z.infer<typeof schema>) {
-    const expression = input.code.trim().replace(/^print\((.*)\)$/s, "$1");
+    const expression = input.code.trim().replace(/^print\(([\s\S]*)\)$/, "$1");
     if (!/^[0-9+\-*/().\s%]+$/.test(expression)) {
       return {
         ok: false,

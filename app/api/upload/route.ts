@@ -1,6 +1,6 @@
 import mammoth from "mammoth";
 import Papa from "papaparse";
-import pdf from "pdf-parse";
+import { PDFParse } from "pdf-parse";
 import { NextResponse } from "next/server";
 
 const SUPPORTED = [
@@ -29,8 +29,10 @@ export async function POST(request: Request) {
   let textContent = "";
 
   if (file.type === "application/pdf") {
-    const parsed = await pdf(buffer);
+    const parser = new PDFParse({ data: buffer });
+    const parsed = await parser.getText();
     textContent = parsed.text;
+    await parser.destroy();
   } else if (
     file.type === "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
   ) {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Panel, PanelGroup, PanelResizeHandle } from "react-resizable-panels";
+import { Group, Panel, Separator } from "react-resizable-panels";
 import { AgentStatus } from "@/components/chat/agent-status";
 import { ChatSidebar } from "@/components/chat/sidebar";
 import { CommandPalette } from "@/components/chat/command-palette";
@@ -46,7 +46,7 @@ export function ChatPanel() {
   return (
     <>
       <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} commands={commands} />
-      <PanelGroup direction="horizontal" className="h-screen w-screen bg-zinc-950 text-zinc-100">
+      <Group orientation="horizontal" className="h-screen w-screen bg-zinc-950 text-zinc-100">
         <Panel defaultSize={25} minSize={18} maxSize={35}>
           <ChatSidebar
             chats={chats}
@@ -57,7 +57,7 @@ export function ChatPanel() {
             onDelete={(id) => void deleteChat(id)}
           />
         </Panel>
-        <PanelResizeHandle className="w-px bg-zinc-800" />
+        <Separator className="w-px bg-zinc-800" />
         <Panel>
           <main className="flex h-full flex-col">
             <header className="flex items-center justify-between border-b border-zinc-800 px-4 py-3">
@@ -112,7 +112,7 @@ export function ChatPanel() {
             </footer>
           </main>
         </Panel>
-      </PanelGroup>
+      </Group>
     </>
   );
 }
